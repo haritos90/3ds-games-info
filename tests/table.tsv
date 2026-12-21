@@ -1,0 +1,6 @@
+title	kind	update	dlc	released	genres	features	languages	platform	name	publisher	product
+00040000FFF00100	game	1.1.0	0.1.0	15826	action|puzzle	local|streetpass	en|fr	card_download	Test Game Alpha	Example Publisher	CTR-P-QQAE
+00040000FFF00500	virtual_console			15492	platformer		ja	nes	Test Classic Delta	Sample Studio	CTR-N-QQDE
+00040002FFF00200	demo			16115	racing		en	download	Test Demo Beta	Sample Studio	CTR-N-QQBE
+0004000EFFF00400	addon	2.1.0							Test Orphan Update		
+00048005FFF00300	dsiware				utility			download	Test Ware Gamma		TWL-N-QQCE

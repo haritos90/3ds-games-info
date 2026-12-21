@@ -1,0 +1,46 @@
+{
+  "titles": {
+    "00040000FFF00100": {
+      "kind": "game", "name": "Test Game Alpha", "product_code": "CTR-P-QQAE", "quality_flags": [],
+      "relationships": {"base_titles": [], "updates": ["0004000EFFF00100"], "dlc": ["0004008CFFF00100"]},
+      "metadata_3dsdb": {
+        "release_date_on_eshop": "2013-05-01", "genres": ["Action", "Puzzle"],
+        "features": ["Supports StreetPass", "Supports Local Play"], "languages": ["en", "fr"],
+        "platform_name": "Nintendo 3DS Retail/Download", "publisher": "Example  Publisher"
+      }
+    },
+    "0004000EFFF00100": {
+      "kind": "update", "name": "Test Game Alpha", "latest_version": {"raw": 1040},
+      "relationships": {"base_titles": ["00040000FFF00100"], "updates": [], "dlc": []}, "quality_flags": []
+    },
+    "0004008CFFF00100": {
+      "kind": "dlc", "name": "Test Game Alpha Pack", "latest_version": {"raw": 16},
+      "relationships": {"base_titles": ["00040000FFF00100"], "updates": [], "dlc": []}, "quality_flags": []
+    },
+    "00040002FFF00200": {
+      "kind": "demo", "name": "Test Demo Beta", "product_code": "CTR-N-QQBE", "quality_flags": [],
+      "relationships": {"base_titles": [], "updates": [], "dlc": []},
+      "metadata_3dsdb": {
+        "release_date_on_eshop": "2014-02-14", "genres": ["Racing"], "features": [], "languages": ["en"],
+        "platform_name": "Nintendo 3DS Download Only", "publisher": "Sample Studio"
+      }
+    },
+    "00048005FFF00300": {
+      "kind": "dsiware", "name": "Test Ware Gamma", "product_code": "TWL-N-QQCE", "quality_flags": [],
+      "relationships": {"base_titles": [], "updates": [], "dlc": []},
+      "metadata_3dsdb": {"genres": ["Utility"], "platform_name": "Nintendo DSiWare"}
+    },
+    "00040000FFF00500": {
+      "kind": "virtual_console", "name": "Test Classic Delta", "product_code": "CTR-N-QQDE", "quality_flags": [],
+      "relationships": {"base_titles": [], "updates": [], "dlc": []},
+      "metadata_3dsdb": {
+        "release_date_on_eshop": "2012-06-01", "genres": ["Platformer"], "features": [], "languages": ["ja"],
+        "platform_name": "NES", "publisher": "Sample Studio"
+      }
+    },
+    "0004000EFFF00400": {
+      "kind": "update", "name": "Test Orphan Update", "latest_version": {"raw": 2064},
+      "relationships": {"base_titles": [], "updates": [], "dlc": []}, "quality_flags": []
+    }
+  }
+}
