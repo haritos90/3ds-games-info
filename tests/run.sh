@@ -43,7 +43,7 @@ else
   bad "no two rows share the last eight title ID digits" "$dups"
 fi
 
-if [ "$(openssl dgst -sha256 -r "$root/games.tsv" | cut -d ' ' -f 1)" = "$(cat "$root/games.sha256")" ]; then
+if [ "$(openssl dgst -sha256 -r "$root/games.tsv" | cut -d ' ' -f 1)" = "$(head -n 1 "$root/games.sha256")" ]; then
   ok "games.sha256 matches games.tsv"
 else
   bad "games.sha256 matches games.tsv"
@@ -65,15 +65,22 @@ else
 fi
 
 mkdir "$scratch/build"
+export SOURCE_DATE_EPOCH=1700000000
 cp "$root/build.sh" "$root/table.jq" "$root/columns.jq" "$scratch/build/"
 built=$scratch/build/games.tsv
 
-check_hash() { [ "$(openssl dgst -sha256 -r "$built" | cut -d ' ' -f 1)" = "$(cat "$scratch/build/games.sha256")" ]; }
+check_hash() { [ "$(openssl dgst -sha256 -r "$built" | cut -d ' ' -f 1)" = "$(head -n 1 "$scratch/build/games.sha256")" ]; }
 
 if (cd "$scratch/build" && ./build.sh "$catalogue" > "$scratch/build.out" 2>&1) && cmp -s "$built" "$fixture" && check_hash && grep -qx '5 rows' "$scratch/build.out"; then
   ok "build.sh produces the expected table and sha256"
 else
   bad "build.sh produces the expected table and sha256" "$(cat "$scratch/build.out" 2>/dev/null)"
+fi
+
+if [ "$(tail -n +2 "$scratch/build/games.sha256")" = "$(printf 'signed\t1700000000')" ]; then
+  ok "build.sh writes the time to sign on the second line"
+else
+  bad "build.sh writes the time to sign on the second line" "$(tail -n +2 "$scratch/build/games.sha256")"
 fi
 
 cp "$built" "$scratch/first.tsv"

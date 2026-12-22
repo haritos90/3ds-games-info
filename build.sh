@@ -21,5 +21,8 @@ if [ "$rows" -lt 1 ] || { [ "${ALLOW_SHRINK:-}" != true ] && [ $((rows * 10)) -l
 fi
 
 cat "$new" > "$table"
-openssl dgst -sha256 -r "$table" | cut -d ' ' -f 1 > "$here/games.sha256"
+{
+  openssl dgst -sha256 -r "$table" | cut -d ' ' -f 1
+  printf 'signed\t%s\n' "${SOURCE_DATE_EPOCH:-$(date +%s)}"
+} > "$here/games.sha256"
 echo "$rows rows"

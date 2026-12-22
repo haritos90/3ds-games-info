@@ -29,12 +29,12 @@ Table legend:
 
 ## Verifying updates
 
-- [`games.sha256`](games.sha256) holds the SHA-256 of `games.tsv` (65 bytes) — if it hasn't changed, the table hasn't changed.
+- [`games.sha256`](games.sha256) holds two lines: the SHA-256 of `games.tsv` (if it hasn't changed, the table hasn't changed), then `signed`, a tab, and the time the table was made, in seconds since `1970-01-01` UTC.
 - [`games.sha256.sig`](games.sha256.sig) is its Ed25519 signature, verified with [`table.pub`](table.pub).
 
 ```sh
 openssl pkeyutl -verify -pubin -inkey table.pub -rawin -in games.sha256 -sigfile games.sha256.sig
-test "$(openssl dgst -sha256 -r games.tsv | cut -d ' ' -f 1)" = "$(cat games.sha256)" && echo hash ok
+test "$(openssl dgst -sha256 -r games.tsv | cut -d ' ' -f 1)" = "$(head -n 1 games.sha256)" && echo hash ok
 ```
 
 ## Credits
